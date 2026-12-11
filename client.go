@@ -77,6 +77,13 @@ func RequestHeader(key, value string) RequestOption {
 	return internal.RequestHeader(key, value)
 }
 
+// Result represents a successful response in PlayFab API.
+// Make sure to specify the T generic type to whatever you want in the Data.
+type Result[T any] = internal.Result[T]
+
+// Error represents an error included in the response body.
+type Error = internal.Error
+
 // Client implements an API client for PlayFab.
 type Client struct {
 	client *http.Client
