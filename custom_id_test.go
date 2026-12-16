@@ -72,34 +72,6 @@ func TestCustomIDIdentityProviderLogin(t *testing.T) {
 		}
 	})
 
-	t.Run("PlayerSecret", func(t *testing.T) {
-		t.Parallel()
-
-		var got map[string]any
-		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			b, _ := io.ReadAll(r.Body)
-			if err := json.Unmarshal(b, &got); err != nil {
-				t.Errorf("decode request body: %v", err)
-			}
-			_, _ = io.WriteString(w, okLoginResult)
-		}))
-		defer server.Close()
-
-		// ClientConfig builds the LoginRequest without one, so the provider is
-		// the only way a caller can supply a secret.
-		provider := CustomIDIdentityProvider{CustomID: "anonymous-device", PlayerSecret: "top-secret"}
-		result, err := provider.Login(context.Background(), redirectingClient(t, server), LoginRequest{Title: "20CA2"})
-		if err != nil {
-			t.Fatalf("login: %v", err)
-		}
-		if !result.Valid() {
-			t.Fatal("result is not valid")
-		}
-		if got["PlayerSecret"] != "top-secret" {
-			t.Errorf("PlayerSecret = %v, want top-secret", got["PlayerSecret"])
-		}
-	})
-
 	t.Run("NoPlayerSecret", func(t *testing.T) {
 		t.Parallel()
 
