@@ -222,7 +222,7 @@ type Price struct {
 	UnitAmount int
 	// UnitDurationInSeconds is the per-unit duration this price allows the player to purchase.
 	// The maximum duration is 100 years.
-	UnitDurationInSeconds int
+	UnitDurationInSeconds float32
 }
 
 // PriceAmount represents a single currency component of a price.
